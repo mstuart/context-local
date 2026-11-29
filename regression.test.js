@@ -25,3 +25,23 @@ test("curried runners preserve independent callback results", async (t) => {
   t.is(await run(async () => context.get()), "scoped");
   t.is(context.get(), "default");
 });
+
+test("overlapping asynchronous runners retain their own scoped values", async (t) => {
+  const context = createContext("outside");
+  const first = context.run("first", async () => {
+    await Promise.resolve();
+    t.is(context.get(), "first");
+    await Promise.resolve();
+    return context.get();
+  });
+  const second = context.runWith("second")(async () => {
+    await Promise.resolve();
+    t.is(context.get(), "second");
+    await Promise.resolve();
+    return context.get();
+  });
+
+  t.is(context.get(), "outside");
+  t.deepEqual(await Promise.all([first, second]), ["first", "second"]);
+  t.is(context.get(), "outside");
+});
