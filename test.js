@@ -48,6 +48,39 @@ test("async propagation", async (t) => {
   });
 });
 
+test("a throwing nested callback restores the caller's value", (t) => {
+  const context = createContext("default");
+  const failure = new Error("callback failed");
+  context.run("outer", () => {
+    const thrown = t.throws(() =>
+      context.run("inner", () => {
+        t.is(context.get(), "inner");
+        throw failure;
+      })
+    );
+    t.is(thrown, failure);
+    t.is(context.get(), "outer");
+  });
+  t.is(context.get(), "default");
+});
+
+test("a rejecting nested callback restores the caller's value", async (t) => {
+  const context = createContext("default");
+  const failure = new Error("callback failed");
+  await context.run("outer", async () => {
+    const rejected = await t.throwsAsync(() =>
+      context.run("inner", async () => {
+        await Promise.resolve();
+        t.is(context.get(), "inner");
+        throw failure;
+      })
+    );
+    t.is(rejected, failure);
+    t.is(context.get(), "outer");
+  });
+  t.is(context.get(), "default");
+});
+
 test("value available in awaited promises", async (t) => {
   const context = createContext("default");
   await context.run("promise-value", async () => {
