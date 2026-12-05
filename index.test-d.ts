@@ -1,5 +1,6 @@
 import { expectType } from "tsd";
-import createContext, { type Context } from "./index.js";
+import type { Context } from "./index.js";
+import createContext from "./index.js";
 
 // Create with default value
 const stringContext = createContext("default");
