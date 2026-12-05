@@ -51,6 +51,8 @@ The default value returned by `.get()` when outside a `.run()` scope.
 ### context.run(value, function_)
 
 Runs `function_` with `value` in the async context. Returns the result of `function_`.
+If the callback throws or rejects, its error propagates unchanged and the
+calling scope retains its previous value.
 
 ### context.get()
 
