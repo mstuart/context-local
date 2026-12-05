@@ -1,19 +1,53 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="context-local — Ergonomic typed context for async flows using AsyncLocalStorage" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="context-local — Ergonomic typed context for async flows using AsyncLocalStorage"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Ergonomic typed context for async flows using AsyncLocalStorage</strong></p>
+<p align="center">
+  <strong
+    >Ergonomic typed context for async flows using AsyncLocalStorage</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/context-local/actions/workflows/main.yml"><img src="https://github.com/mstuart/context-local/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/context-local"><img src="https://img.shields.io/npm/v/context-local?label=npm" alt="npm"></a>
-  <a href="https://deepwiki.com/mstuart/context-local"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/context-local"><img src="https://socket.dev/api/badge/npm/package/context-local" alt="Socket"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A522-339933.svg" alt="Node 22+">
+  <a href="https://github.com/mstuart/context-local/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/context-local/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/context-local"
+    ><img
+      src="https://img.shields.io/npm/v/context-local?label=npm"
+      alt="npm"
+    ></a
+  >
+  <a href="https://deepwiki.com/mstuart/context-local"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/context-local"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/context-local"
+      alt="Socket"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A522-339933.svg"
+    alt="Node 22+"
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,13 +57,13 @@ npm install context-local
 ## Usage
 
 ```js
-import createContext from 'context-local';
+import createContext from "context-local";
 
-const userContext = createContext({name: 'anonymous'});
+const userContext = createContext({ name: "anonymous" });
 
-userContext.run({name: 'Alice'}, () => {
-	console.log(userContext.get());
-	//=> {name: 'Alice'}
+userContext.run({ name: "Alice" }, () => {
+  console.log(userContext.get());
+  //=> {name: 'Alice'}
 });
 
 console.log(userContext.get());
