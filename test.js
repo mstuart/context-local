@@ -89,6 +89,21 @@ test("value available in awaited promises", async (t) => {
   });
 });
 
+test("async work keeps the context after a synchronous callback returns", async (t) => {
+  const context = createContext("default");
+  const scheduled = Promise.withResolvers();
+
+  const result = context.run("scoped", () => {
+    queueMicrotask(() => scheduled.resolve(context.get()));
+    return "returned";
+  });
+
+  t.is(result, "returned");
+  t.is(context.get(), "default");
+  t.is(await scheduled.promise, "scoped");
+  t.is(context.get(), "default");
+});
+
 test("deeply nested async propagation", async (t) => {
   const context = createContext("default");
   await context.run("deep", async () => {

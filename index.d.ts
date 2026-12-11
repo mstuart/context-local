@@ -7,6 +7,7 @@ export interface Context<T> {
   get: () => T;
   /**
 	Run a function with the given value in the async context.
+	Async work scheduled by the callback inherits the value after the callback returns.
 
 	@param value - The context value.
 	@param function_ - The function to run.

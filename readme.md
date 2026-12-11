@@ -88,6 +88,10 @@ Runs `function_` with `value` in the async context. Returns the result of `funct
 If the callback throws or rejects, its error propagates unchanged and the
 calling scope retains its previous value.
 
+Async work scheduled by the callback inherits `value` even if the callback
+returns synchronously. The caller gets its previous value back as soon as the
+callback returns.
+
 ### context.get()
 
 Returns the current context value or the default value. Without a default, the value can be `undefined`; TypeScript includes this in the return type.
